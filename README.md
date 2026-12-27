@@ -16,10 +16,12 @@ configuration validation for:
 - Authentication via `IFiskalyAuthenticationService`
 - Scoped per-organization credentials via `IFiskalyCredentialScopeFactory`
 
+Guide with examples: https://lab.mixsystems.net/fiskaly/
+
 ## Package
 
 - Package ID: `MixSystems.Fiskaly`
-- Current channel: `1.0.0-rc.4`
+- Latest version: [nuget.org](https://www.nuget.org/packages/MixSystems.Fiskaly)
 - Target framework: `net10.0`
 - License: `MIT`
 - Repository: `https://github.com/mix-systems/MixSystems.Fiskaly`
@@ -28,8 +30,11 @@ configuration validation for:
 ## Installation
 
 ```bash
-dotnet add package MixSystems.Fiskaly --prerelease
+dotnet add package MixSystems.Fiskaly
 ```
+
+The C# examples compile as they are in an ASP.NET Core project with implicit usings. `builder`, `app`,
+`sp` (an `IServiceProvider`) and `ct` stand for the objects of your own application.
 
 ## Configuration
 
@@ -110,7 +115,7 @@ var createdKey = await apiKeys.CreateApiKeyAsync(
     },
     ct);
 
-using IDisposable scope = scopes.BeginScope(new ApiKeyCredentials(
+using IDisposable scope = scopes.Use(new ApiKeyCredentials(
     ApiKey.From(createdKey.Key ?? throw new InvalidOperationException("API key was not returned.")),
     ApiSecret.From(createdKey.Secret ?? throw new InvalidOperationException("API secret was not returned."))));
 
@@ -170,7 +175,7 @@ FinishTransactionRequest finish = FinishTransactionRequest.CreateReceipt(
     receipt,
     MetadataCollection.Empty.Add("cashpoint", "POS-01"));
 
-var finished = await transactionClient.FinishTransactionAsync(tssId, txId, finish, ct);
+var finished = await transactionClient.FinishTransactionAsync(tssId, txId, finish, cancellationToken: ct);
 Console.WriteLine($"Tx finished: {finished.Id}, qr={finished.QrCodeData}");
 ```
 
@@ -187,6 +192,7 @@ Console.WriteLine($"Tx finished: {finished.Id}, qr={finished.QrCodeData}");
 - `Fiskaly:ApiKey` and `Fiskaly:ApiSecret` are optional as a pair.
 - If one is configured, the other must also be configured.
 - When `Fiskaly:ApiSecret` is set, it must be exactly 43 alphanumeric characters.
+  A secret passed through `IFiskalyCredentialScopeFactory` is not bound by this rule: 6 to 512 characters.
 - `BaseUrl` and `ManagementBaseUrl` must be absolute and end with `/`.
 - HTTPS is required by default.
 - HTTP is allowed only for localhost, or private networks when `AllowHttpForPrivateNetworks=true`.

@@ -1,5 +1,8 @@
 # rc.8 — name the SIGN DE export for what it is
 
+> **Historical planning document.** The code blocks are excerpts from the design discussion, not usage examples:
+> they do not compile on their own. Working examples are in the [package README](../README.md).
+
 **Status:** proposed, awaiting approval. Nothing in `src/` or `tests/` has been touched yet.
 
 **Revision 3** — after two independent reviews of revision 2 (one fact-checking, one design), each finding

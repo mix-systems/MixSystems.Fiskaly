@@ -6,14 +6,21 @@ Base classes for writing Fiskaly integration tests with automatic TSS and Client
 
 This infrastructure follows the **Minimal State + API as Source of Truth** pattern, ensuring test isolation and automatic resource cleanup.
 
+The Quick Start example compiles in this test project. The other C# blocks are excerpts that show one point each
+and do not compile on their own.
+
 ## Quick Start
 
 ```csharp
+using AwesomeAssertions;
 using MixSystems.Fiskaly.IntegrationTests.Base;
+using MixSystems.Fiskaly.SignDE.Transactions.Enums;
+using MixSystems.Fiskaly.SignDE.Transactions.Requests;
+using MixSystems.Fiskaly.SignDE.Transactions.ValueObjects;
 
 public class MyTransactionTests : FiskalyIntegrationTestBase
 {
-    public MyTransactionTests(FiskalyClientFixture fixture)
+    public MyTransactionTests(FiskalyBaseTestFixture fixture)
         : base(fixture) { }
 
     [Fact]
@@ -145,7 +152,7 @@ After all tests in class complete (DisposeAsync):
 Available in all derived test classes:
 
 ```csharp
-protected FiskalyClientFixture Fixture { get; }  // API clients
+protected FiskalyBaseTestFixture Fixture { get; }  // API clients
 protected TssId TssId { get; }                   // Auto-created TSS
 protected ClientId ClientId { get; }             // Auto-created Client
 protected string AdminPuk { get; }               // Admin PUK (one-time)
@@ -301,7 +308,7 @@ public class MyTests : IClassFixture<FiskalyClientFixture>
 ```csharp
 public class MyTests : FiskalyIntegrationTestBase
 {
-    public MyTests(FiskalyClientFixture fixture)
+    public MyTests(FiskalyBaseTestFixture fixture)
         : base(fixture) { }
 
     [Fact]
@@ -320,12 +327,12 @@ public class MyTests : FiskalyIntegrationTestBase
 
 **Constructor:**
 ```csharp
-protected FiskalyIntegrationTestBase(FiskalyClientFixture fixture)
+protected FiskalyIntegrationTestBase(FiskalyBaseTestFixture fixture)
 ```
 
 **Properties:**
 ```csharp
-protected FiskalyClientFixture Fixture { get; }
+protected FiskalyBaseTestFixture Fixture { get; }
 protected TssId TssId { get; }
 protected ClientId ClientId { get; }
 protected string AdminPuk { get; }
